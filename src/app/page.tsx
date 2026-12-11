@@ -1,0 +1,211 @@
+import React from "react";
+import Link from "next/link";
+import { ArrowUpRight, CreditCard, MapPin, Truck } from "lucide-react";
+import { CATEGORIAS, type CategoriaProducto, PRODUCTS } from "@/data/products";
+import { ProductCard } from "@/components/ProductCard";
+import { LookbookCarousel } from "@/components/LookbookCarousel";
+import { WomanSilhouetteIcon } from "@/components/WomanSilhouetteIcon";
+import {
+  EditorialDivider,
+  SparkleCluster,
+} from "@/components/EditorialDivider";
+import { BOUTIQUE_CONFIG } from "@/config/boutique";
+
+const CATEGORY_SHOWCASE: Record<
+  CategoriaProducto,
+  { image: string; subtitle: string }
+> = {
+  Vestidos: {
+    image: "/productos/vestido-celeste-hielo.jpg",
+    subtitle: "Gala, cóctel y enteritos",
+  },
+  Carteras: {
+    image: "/productos/cartera-curva-blanca.jpg",
+    subtitle: "Diseños estructurados y gamuza",
+  },
+  "Ropa Deportiva": {
+    image: "/productos/conjunto-adidas-rosado.jpg",
+    subtitle: "Conjuntos y petos",
+  },
+  Gafas: {
+    image: "/productos/gafas-fendi-negra.jpg",
+    subtitle: "Fendi, Prada, D&G y más",
+  },
+  "Zapatos y Zapatillas": {
+    image: "/productos/zapatillas-nb-9060-pink.jpg",
+    subtitle: "New Balance y Nike",
+  },
+  Accesorios: {
+    image: "/productos/gorra-new-balance-rosa.jpg",
+    subtitle: "Gorras exclusivas",
+  },
+};
+
+export default function HomePage() {
+  const destacados = [
+    PRODUCTS.find((p) => p.slug === "vestido-largo-celeste-hielo"),
+    PRODUCTS.find((p) => p.slug === "cartera-curva-blanca-texturizada"),
+    PRODUCTS.find((p) => p.slug === "new-balance-9060-pink-edition"),
+    PRODUCTS.find((p) => p.slug === "gafas-fendi-negro-dorado"),
+    PRODUCTS.find((p) => p.slug === "conjunto-adidas-rosado"),
+    PRODUCTS.find((p) => p.slug === "gorra-new-balance-rosa-pastel"),
+  ].filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+  return (
+    <div className="bg-white">
+      {/* Carrusel Lookbook Editorial (Sin ticker debajo) */}
+      <LookbookCarousel />
+
+      {/* Colecciones en formato cuadrado grande */}
+      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+        <div className="flex flex-col justify-between gap-4 border-b border-blush/60 pb-6 sm:flex-row sm:items-end">
+          <div>
+            <p className="text-[11px] tracking-[0.28em] text-warmgray uppercase">
+              Curaduría {BOUTIQUE_CONFIG.instagram.usuario}
+            </p>
+            <h2 className="mt-2 font-sans text-3xl font-light tracking-[0.14em] text-charcoal uppercase sm:text-4xl">
+              Colecciones
+            </h2>
+          </div>
+          <Link
+            href="/catalogo"
+            className="text-xs font-medium tracking-[0.2em] text-charcoal uppercase transition hover:text-rose"
+          >
+            Ver catálogo completo →
+          </Link>
+        </div>
+
+        <div className="mt-10 grid grid-cols-2 gap-5 sm:gap-7 md:grid-cols-3">
+          {CATEGORIAS.map((cat) => {
+            const count = PRODUCTS.filter((p) => p.categoria === cat).length;
+            const info = CATEGORY_SHOWCASE[cat];
+            return (
+              <Link
+                key={cat}
+                href={`/catalogo?categoria=${encodeURIComponent(cat)}`}
+                className="group relative aspect-square overflow-hidden border border-blush/40 bg-ivory transition-all duration-500 hover:border-rose/60 hover:shadow-lg"
+              >
+                <img
+                  src={info.image}
+                  alt={cat}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-charcoal/15 to-transparent transition-opacity duration-500 group-hover:from-charcoal/85" />
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5 text-white sm:p-6">
+                  <div>
+                    <p className="text-[10px] tracking-[0.24em] text-blush uppercase">
+                      {count} {count === 1 ? "pieza" : "piezas"}
+                    </p>
+                    <h3 className="mt-1 font-sans text-lg font-light tracking-[0.08em] uppercase sm:text-xl">
+                      {cat}
+                    </h3>
+                  </div>
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/40 bg-white/10 backdrop-blur-xs transition-all duration-300 group-hover:border-rose group-hover:bg-rose">
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Separador editorial con estrellas del logo */}
+      <EditorialDivider />
+
+      {/* Piezas Destacadas — Fotos cuadradas grandes */}
+      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+        <div className="flex flex-col justify-between gap-4 border-b border-blush/60 pb-6 sm:flex-row sm:items-end">
+          <div>
+            <p className="text-[11px] tracking-[0.28em] text-warmgray uppercase">
+              Selección de Temporada
+            </p>
+            <h2 className="mt-2 font-sans text-3xl font-light tracking-[0.14em] text-charcoal uppercase sm:text-4xl">
+              Piezas destacadas
+            </h2>
+          </div>
+          <Link
+            href="/catalogo"
+            className="text-xs font-medium tracking-[0.2em] text-charcoal uppercase transition hover:text-rose"
+          >
+            Explorar todo →
+          </Link>
+        </div>
+
+        <div className="mt-12 grid grid-cols-1 gap-x-7 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          {destacados.map((producto) => (
+            <ProductCard key={producto.slug} producto={producto} />
+          ))}
+        </div>
+      </section>
+
+      {/* Banner Probador Virtual con Silueta Femenina */}
+      <section className="border-y border-blush/60 bg-ivory">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 px-4 py-20 text-center sm:px-6 md:flex-row md:text-left lg:px-8">
+          <div className="flex flex-col items-center gap-6 md:flex-row">
+            <div className="flex h-24 w-20 shrink-0 items-center justify-center rounded-full border border-rose/40 bg-white text-rose shadow-xs">
+              <WomanSilhouetteIcon className="h-14 w-10" />
+            </div>
+            <div className="max-w-xl space-y-2.5">
+              <p className="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.26em] text-rose uppercase">
+                <SparkleCluster className="h-4 w-4 text-rose" />
+                <span>Atelier Digital Aires</span>
+              </p>
+              <h2 className="font-sans text-2xl font-light leading-snug tracking-[0.06em] text-charcoal sm:text-4xl">
+                Pruébate el look antes de escribirnos por DM.
+              </h2>
+              <p className="text-sm leading-relaxed text-warmgray sm:text-base">
+                Calcula tu talla exacta y visualiza nuestras prendas sobre tu
+                fotografía en segundos.
+              </p>
+            </div>
+          </div>
+          <Link
+            href="/probador-ia"
+            className="shrink-0 rounded-full bg-charcoal px-9 py-4 text-xs font-medium tracking-[0.2em] text-white uppercase shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-rose hover:shadow-md"
+          >
+            Ir al Probador
+          </Link>
+        </div>
+      </section>
+
+      {/* Franja de Confianza */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+        <div className="grid gap-8 border border-blush/70 bg-white p-8 sm:grid-cols-3 sm:p-10">
+          <div className="flex items-start gap-4">
+            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-rose" />
+            <div>
+              <p className="font-serif text-2xl text-charcoal">Osorno, Chile</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-warmgray">
+                Atención cercana y coordinación directa vía Instagram DM.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-start gap-4">
+            <Truck className="mt-0.5 h-5 w-5 shrink-0 text-rose" />
+            <div>
+              <p className="font-serif text-2xl text-charcoal">
+                Envíos a todo Chile
+              </p>
+              <p className="mt-1.5 text-xs leading-relaxed text-warmgray">
+                Despachos rápidos desde la Región de Los Lagos a tu ciudad.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-start gap-4">
+            <CreditCard className="mt-0.5 h-5 w-5 shrink-0 text-rose" />
+            <div>
+              <p className="font-serif text-2xl text-charcoal">
+                Todo método de pago
+              </p>
+              <p className="mt-1.5 text-xs leading-relaxed text-warmgray">
+                Transferencia, tarjetas de débito y crédito disponibles.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
