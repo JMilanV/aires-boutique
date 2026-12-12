@@ -256,55 +256,46 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Pilares de Servicio — Estilo Editorial */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-        <div className="grid grid-cols-1 divide-y divide-blush/60 border border-blush/70 bg-ivory/40 md:grid-cols-3 md:divide-x md:divide-y-0">
-          {[
-            {
-              num: "01",
-              icon: MapPin,
-              title: "Osorno, Chile",
-              desc: "Atención cercana, asesoría de calce y coordinación directa vía Instagram DM.",
-            },
-            {
-              num: "02",
-              icon: Truck,
-              title: "Envíos a todo Chile",
-              desc: "Despachos rápidos y seguros desde la Región de Los Lagos a tu ciudad.",
-            },
-            {
-              num: "03",
-              icon: CreditCard,
-              title: "Todo método de pago",
-              desc: "Transferencia, tarjetas de débito y crédito disponibles para tu compra.",
-            },
-          ].map((pillar) => {
-            const Icon = pillar.icon;
-            return (
-              <div
-                key={pillar.num}
-                className="group flex flex-col justify-between p-7 transition-colors duration-300 hover:bg-white sm:p-9 lg:p-10"
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-blush bg-white text-rose shadow-xs transition-all duration-300 group-hover:scale-105 group-hover:border-rose">
-                    <Icon className="h-5 w-5 stroke-[1.35]" />
+      {/* Pilares de Servicio — Simétricos y Minimalistas */}
+      <section className="border-t border-blush/50 bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+          <div className="grid grid-cols-1 divide-y divide-blush/50 md:grid-cols-3 md:divide-x md:divide-y-0">
+            {[
+              {
+                icon: MapPin,
+                title: "Osorno, Chile",
+                desc: "Asesoría cercana y coordinación directa vía Instagram DM.",
+              },
+              {
+                icon: Truck,
+                title: "Envíos a todo Chile",
+                desc: "Despachos rápidos desde la Región de Los Lagos a tu ciudad.",
+              },
+              {
+                icon: CreditCard,
+                title: "Todo método de pago",
+                desc: "Transferencia, tarjetas de débito y crédito disponibles.",
+              },
+            ].map((pillar) => {
+              const Icon = pillar.icon;
+              return (
+                <div
+                  key={pillar.title}
+                  className="flex flex-col items-center px-6 py-8 text-center md:px-8 md:py-4"
+                >
+                  <div className="flex h-11 w-11 items-center justify-center rounded-full border border-blush bg-ivory text-rose">
+                    <Icon className="h-5 w-5 stroke-[1.4]" />
                   </div>
-                  <span className="font-sans text-[10px] font-light tracking-[0.28em] text-warmgray/75">
-                    {pillar.num}
-                  </span>
-                </div>
-
-                <div className="mt-7">
-                  <h3 className="font-sans text-lg font-light tracking-[0.08em] text-charcoal uppercase sm:text-xl">
+                  <h3 className="mt-4 font-sans text-xs font-medium tracking-[0.22em] text-charcoal uppercase sm:text-[13px]">
                     {pillar.title}
                   </h3>
-                  <p className="mt-2.5 text-xs font-light leading-relaxed text-warmgray sm:text-sm">
+                  <p className="mt-2 max-w-[250px] text-xs font-light leading-relaxed text-warmgray">
                     {pillar.desc}
                   </p>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </section>
     </div>
