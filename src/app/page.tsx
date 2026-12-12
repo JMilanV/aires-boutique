@@ -100,6 +100,9 @@ export default function HomePage() {
                     <h3 className="mt-1 font-sans text-lg font-light tracking-[0.08em] uppercase sm:text-xl">
                       {cat}
                     </h3>
+                    <p className="mt-1 max-h-0 overflow-hidden text-[11px] font-light tracking-wide text-white/85 opacity-0 transition-all duration-500 group-hover:max-h-10 group-hover:opacity-100">
+                      {info.subtitle}
+                    </p>
                   </div>
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/40 bg-white/10 backdrop-blur-xs transition-all duration-300 group-hover:border-rose group-hover:bg-rose">
                     <ArrowUpRight className="h-4 w-4" />

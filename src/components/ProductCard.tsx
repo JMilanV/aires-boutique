@@ -33,29 +33,25 @@ export function ProductCard({ producto }: ProductCardProps) {
   return (
     <article className="group flex flex-col">
       <div className="relative w-full">
-        {/* Cinta satinada costurada con pliegue 3D exacto y destello sutil */}
+        {/* Etiqueta colgante tipo Atelier NEW en la esquina superior derecha */}
         {producto.isNew && (
-          <div className="pointer-events-none absolute -right-2 -top-2 z-20 h-32 w-32 overflow-hidden">
-            <span
-              aria-hidden="true"
-              className="absolute left-[14px] top-0 h-2 w-2.5 bg-[#9E5668]"
-              style={{ clipPath: "polygon(100% 0, 0 100%, 100% 100%)" }}
-            />
-            <span
-              aria-hidden="true"
-              className="absolute bottom-[14px] right-0 h-2.5 w-2 bg-[#9E5668]"
-              style={{ clipPath: "polygon(0 0, 100% 0, 0 100%)" }}
-            />
-            <div className="absolute -right-[44px] top-[26px] w-44 rotate-45 overflow-hidden bg-gradient-to-r from-[#FDF1F4] via-[#F2CCD6] to-[#DC92A4] py-1.5 text-center shadow-[0_8px_18px_-4px_rgba(158,86,104,0.45)]">
-              <div
+          <div className="pointer-events-none absolute right-4 -top-1.5 z-20 flex origin-top flex-col items-center transition-transform duration-500 ease-out group-hover:rotate-3">
+            {/* Cordón y ojalillo superior */}
+            <span aria-hidden="true" className="h-3 w-px bg-rose/70" />
+            <div className="relative flex flex-col items-center gap-1 border border-rose/40 bg-gradient-to-b from-white via-[#FDF4F6] to-[#F4DDE3] px-2 pb-2.5 pt-2 shadow-[0_6px_16px_-4px_rgba(212,138,155,0.45)]">
+              <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 -left-full w-1/2 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/55 to-transparent transition-transform duration-1000 ease-out group-hover:translate-x-[320%]"
+                className="h-1.5 w-1.5 rounded-full border border-rose/70 bg-white"
               />
-              <div className="relative flex items-center justify-center gap-1.5 border-y border-white/80 py-0.5 text-[10px] font-medium tracking-[0.28em] text-charcoal uppercase">
-                <span className="text-[8px] text-rose">✦</span>
-                <span>NEW</span>
-                <span className="text-[8px] text-rose">✦</span>
-              </div>
+              <span
+                className="text-[9px] font-medium tracking-[0.28em] text-charcoal uppercase"
+                style={{ writingMode: "vertical-rl" }}
+              >
+                NEW
+              </span>
+              <span aria-hidden="true" className="text-[8px] text-rose">
+                ✦
+              </span>
             </div>
           </div>
         )}

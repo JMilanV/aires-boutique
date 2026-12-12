@@ -59,12 +59,31 @@ export default function NosotrosPage() {
           </div>
         </div>
 
-        <div className="aspect-[4/5] overflow-hidden rounded-3xl bg-ivory">
-          <img
-            src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80"
-            alt="Aires Boutique Osorno"
-            className="h-full w-full object-cover"
-          />
+        <div className="grid grid-cols-12 gap-3 sm:gap-4">
+          <div className="col-span-7 aspect-[3/4] overflow-hidden border border-blush/50 bg-ivory">
+            <img
+              src="/productos/vestido-celeste-hielo.jpg"
+              alt="Aires Boutique Osorno"
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <div className="col-span-5 flex flex-col gap-3 sm:gap-4">
+            <div className="aspect-square overflow-hidden border border-blush/50 bg-ivory">
+              <img
+                src="/productos/cartera-curva-blanca.jpg"
+                alt="Carteras Aires Boutique"
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <div className="flex flex-1 flex-col justify-center border border-blush/60 bg-ivory/70 p-4">
+              <p className="text-[10px] tracking-[0.22em] text-rose uppercase">
+                Osorno · Chile
+              </p>
+              <p className="mt-1 text-xs font-light leading-relaxed text-charcoal">
+                Piezas seleccionadas con stock real y atención directa por DM.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
