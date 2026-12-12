@@ -33,26 +33,11 @@ export function ProductCard({ producto }: ProductCardProps) {
   return (
     <article className="group flex flex-col">
       <div className="relative w-full">
-        {/* Etiqueta colgante tipo Atelier NEW en la esquina superior derecha */}
+        {/* Micro-placa minimalista blanca NEW en la esquina superior derecha */}
         {producto.isNew && (
-          <div className="pointer-events-none absolute right-4 -top-1.5 z-20 flex origin-top flex-col items-center transition-transform duration-500 ease-out group-hover:rotate-3">
-            {/* Cordón y ojalillo superior */}
-            <span aria-hidden="true" className="h-3 w-px bg-rose/70" />
-            <div className="relative flex flex-col items-center gap-1 border border-rose/40 bg-gradient-to-b from-white via-[#FDF4F6] to-[#F4DDE3] px-2 pb-2.5 pt-2 shadow-[0_6px_16px_-4px_rgba(212,138,155,0.45)]">
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full border border-rose/70 bg-white"
-              />
-              <span
-                className="text-[9px] font-medium tracking-[0.28em] text-charcoal uppercase"
-                style={{ writingMode: "vertical-rl" }}
-              >
-                NEW
-              </span>
-              <span aria-hidden="true" className="text-[8px] text-rose">
-                ✦
-              </span>
-            </div>
+          <div className="pointer-events-none absolute right-3.5 top-3.5 z-10 inline-flex items-center gap-1.5 border border-blush/80 bg-white/95 px-2.5 py-1 text-[9px] font-medium tracking-[0.24em] text-charcoal uppercase backdrop-blur-xs">
+            <span className="h-1.5 w-1.5 rounded-full bg-rose" />
+            <span>NEW</span>
           </div>
         )}
 
