@@ -18,6 +18,9 @@ export function ProductCard({ producto }: ProductCardProps) {
   const { showToast } = useToast();
   const saved = isSaved(producto.slug);
   const hasSecondImage = producto.imagenes.length > 1;
+  const [secondReady, setSecondReady] = React.useState(false);
+  const [secondFailed, setSecondFailed] = React.useState(false);
+  const canSwap = hasSecondImage && secondReady && !secondFailed;
 
   const handleToggleSave = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -91,19 +94,21 @@ export function ProductCard({ producto }: ProductCardProps) {
           <img
             src={producto.imagenes[0]}
             alt={producto.nombre}
-            loading="lazy"
-            className={`h-full w-full object-cover transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 ${
-              hasSecondImage ? "group-hover:opacity-0" : ""
+            className={`h-full w-full object-cover transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 ${
+              canSwap ? "group-hover:opacity-0" : ""
             }`}
           />
 
-          {/* Segunda foto en hover (Hover Swap) si existe */}
-          {hasSecondImage && (
+          {/* Segunda foto en hover (Hover Swap) precargada y segura */}
+          {hasSecondImage && !secondFailed && (
             <img
               src={producto.imagenes[1]}
               alt={`${producto.nombre} vista alternativa`}
-              loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover opacity-0 transition-all duration-700 ease-out group-hover:scale-105 group-hover:opacity-100"
+              onLoad={() => setSecondReady(true)}
+              onError={() => setSecondFailed(true)}
+              className={`absolute inset-0 h-full w-full object-cover opacity-0 transition-all duration-700 ease-out group-hover:scale-105 ${
+                canSwap ? "group-hover:opacity-100" : ""
+              }`}
             />
           )}
 

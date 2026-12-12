@@ -351,7 +351,10 @@ export const PRODUCTS: Producto[] = [
     tallasDisponibles: ["Única"],
     descripcionBreve:
       "Lujo, carácter y sofisticación. Diseño audaz de Fendi con imponente montura negra y distintivo detalle dorado en sus varillas.",
-    imagenes: ["/productos/gafas-fendi-negra.jpg"],
+    imagenes: [
+      "/productos/gafas-fendi-negra.jpg",
+      "/productos/gafas-fendi-negra-2.jpg",
+    ],
     medidasPorTalla: {
       Única: { detalle: "Incluye funda y paño · Consultar disponibilidad" },
     },
@@ -441,7 +444,10 @@ export const PRODUCTS: Producto[] = [
     tallasDisponibles: ["36", "37", "38", "39"],
     descripcionBreve:
       "Equilibrio perfecto entre estilo retro, tendencia y comodidad. Silueta chunky en rosado pastel, blanco crema y detalles plateados.",
-    imagenes: ["/productos/zapatillas-nb-9060-pink.jpg"],
+    imagenes: [
+      "/productos/zapatillas-nb-9060-pink.jpg",
+      "/productos/zapatillas-nb-9060-pink-2.jpg",
+    ],
     medidasPorTalla: {
       "36": { pieCm: [22.5, 23.1], detalle: "Consultar talla disponible por DM" },
       "37": { pieCm: [23.2, 23.8], detalle: "Consultar talla disponible por DM" },
@@ -481,7 +487,10 @@ export const PRODUCTS: Producto[] = [
     tallasDisponibles: ["Única"],
     descripcionBreve:
       "Gorra New Balance en tono rosa pastel con logo bordado al tono. Toque femenino y casual.",
-    imagenes: ["/productos/gorra-new-balance-rosa.jpg"],
+    imagenes: [
+      "/productos/gorra-new-balance-rosa.jpg",
+      "/productos/gorra-new-balance-rosa-2.jpg",
+    ],
     medidasPorTalla: {
       Única: { detalle: "Ajuste regulable posterior" },
     },
