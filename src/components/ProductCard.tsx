@@ -33,30 +33,96 @@ export function ProductCard({ producto }: ProductCardProps) {
   return (
     <article className="group flex flex-col">
       <div className="relative w-full">
-        {/* Etiqueta minimalista con forma real de etiqueta boutique (SVG trazo fino) */}
+        {/* Etiqueta colgante de lujo (hang-tag SVG con cordón, ojalillo y balanceo natural) */}
         {producto.isNew && (
-          <div className="pointer-events-none absolute right-3 top-3 z-10 flex items-center drop-shadow-xs transition-transform duration-300 group-hover:scale-105">
-            <div className="relative flex h-6 items-center pl-3.5 pr-2.5">
-              <svg
-                viewBox="0 0 68 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="absolute inset-0 h-full w-full"
-                preserveAspectRatio="none"
-                aria-hidden="true"
+          <div className="pointer-events-none absolute -top-2.5 right-3.5 z-20 origin-top -rotate-6 drop-shadow-[0_10px_18px_rgba(194,114,133,0.38)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-6">
+            <svg
+              width="44"
+              height="84"
+              viewBox="0 0 44 84"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient
+                  id="airesTagPaper"
+                  x1="22"
+                  y1="14"
+                  x2="22"
+                  y2="82"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0%" stopColor="#FFFFFF" />
+                  <stop offset="55%" stopColor="#FDF6F8" />
+                  <stop offset="100%" stopColor="#F4DDE3" />
+                </linearGradient>
+              </defs>
+
+              {/* Cordón fino anclado arriba */}
+              <path
+                d="M22 0V19"
+                stroke="#B86E80"
+                strokeWidth="1.2"
+                strokeLinecap="round"
+              />
+
+              {/* Cuerpo biselado de la etiqueta de atelier */}
+              <path
+                d="M11 14H33L42 24V79C42 80.6569 40.6569 82 39 82H5C3.34315 82 2 80.6569 2 79V24L11 14Z"
+                fill="url(#airesTagPaper)"
+                stroke="#D48A9B"
+                strokeWidth="1.1"
+              />
+
+              {/* Marco interior fino tipo costura */}
+              <path
+                d="M12.5 17.5H31.5L38.5 25.5V77.5C38.5 78.0523 38.0523 78.5 37.5 78.5H6.5C5.94772 78.5 5.5 78.0523 5.5 77.5V25.5L12.5 17.5Z"
+                stroke="#E5B8C4"
+                strokeWidth="0.7"
+                strokeDasharray="2 2"
+              />
+
+              {/* Ojalillo metálico rosado */}
+              <circle
+                cx="22"
+                cy="23"
+                r="3.2"
+                fill="#FFFFFF"
+                stroke="#C27285"
+                strokeWidth="1.2"
+              />
+
+              {/* Estrella superior */}
+              <path
+                d="M22 31C22.25 33.4 22.8 33.95 25.2 34.2C22.8 34.45 22.25 35 22 37.4C21.75 35 21.2 34.45 18.8 34.2C21.2 33.95 21.75 33.4 22 31Z"
+                fill="#D48A9B"
+              />
+
+              {/* Texto vertical NEW */}
+              <text
+                x="22"
+                y="54"
+                textAnchor="middle"
+                fill="#222021"
+                fontSize="8.5"
+                fontWeight="500"
+                letterSpacing="3"
+                transform="rotate(90 22 54)"
               >
-                <path
-                  d="M9 1H66C66.5523 1 67 1.44772 67 2V22C67 22.5523 66.5523 23 66 23H9L1.5 12L9 1Z"
-                  fill="rgba(255,255,255,0.95)"
-                  stroke="#D48A9B"
-                  strokeWidth="1"
-                />
-                <circle cx="9.5" cy="12" r="1.8" fill="#D48A9B" />
-              </svg>
-              <span className="relative z-10 pl-1 text-[9px] font-medium tracking-[0.24em] text-charcoal uppercase">
                 NEW
-              </span>
-            </div>
+              </text>
+
+              {/* Firma inferior sutil */}
+              <line
+                x1="13"
+                y1="71"
+                x2="31"
+                y2="71"
+                stroke="#D48A9B"
+                strokeWidth="0.7"
+              />
+            </svg>
           </div>
         )}
 
