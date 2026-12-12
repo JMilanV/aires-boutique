@@ -18,9 +18,9 @@ export default function NosotrosPage() {
           <p className="text-[11px] tracking-[0.22em] text-rose uppercase">
             {BOUTIQUE_CONFIG.nombre} · {BOUTIQUE_CONFIG.subtitulo}
           </p>
-          <h1 className="font-serif text-4xl leading-tight text-charcoal sm:text-5xl">
+          <h1 className="font-sans text-3xl font-light leading-snug tracking-[0.06em] text-charcoal uppercase sm:text-4xl">
             Moda femenina desde{" "}
-            <span className="italic">Osorno</span> con envíos a todo Chile.
+            <span className="text-rose">Osorno</span> para todo Chile.
           </h1>
           <p className="text-sm leading-relaxed text-warmgray sm:text-base">
             De todo un poco en un solo lugar: ropa deportiva, vestidos, gafas,
@@ -89,9 +89,9 @@ export default function NosotrosPage() {
 
       {/* Pilares: Ubicación, Calidad y Envíos */}
       <section className="grid gap-6 md:grid-cols-3">
-        <div className="rounded-3xl border border-blush/70 bg-ivory/60 p-6">
+        <div className="border border-blush/70 bg-ivory/60 p-6">
           <MapPin className="h-5 w-5 text-rose" />
-          <h2 className="mt-4 font-serif text-2xl text-charcoal">
+          <h2 className="mt-4 font-sans text-lg font-light tracking-[0.08em] text-charcoal uppercase">
             Osorno, Los Lagos
           </h2>
           <p className="mt-2 text-xs leading-relaxed text-warmgray">
@@ -99,9 +99,9 @@ export default function NosotrosPage() {
           </p>
         </div>
 
-        <div className="rounded-3xl border border-blush/70 bg-ivory/60 p-6">
+        <div className="border border-blush/70 bg-ivory/60 p-6">
           <Sparkles className="h-5 w-5 text-rose" />
-          <h2 className="mt-4 font-serif text-2xl text-charcoal">
+          <h2 className="mt-4 font-sans text-lg font-light tracking-[0.08em] text-charcoal uppercase">
             Calidad & Calce
           </h2>
           <p className="mt-2 text-xs leading-relaxed text-warmgray">
@@ -113,9 +113,9 @@ export default function NosotrosPage() {
           </p>
         </div>
 
-        <div className="rounded-3xl border border-blush/70 bg-ivory/60 p-6">
+        <div className="border border-blush/70 bg-ivory/60 p-6">
           <PackageCheck className="h-5 w-5 text-rose" />
-          <h2 className="mt-4 font-serif text-2xl text-charcoal">
+          <h2 className="mt-4 font-sans text-lg font-light tracking-[0.08em] text-charcoal uppercase">
             Envíos a Todo Chile
           </h2>
           <p className="mt-2 text-xs leading-relaxed text-warmgray">

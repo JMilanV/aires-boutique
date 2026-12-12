@@ -33,11 +33,30 @@ export function ProductCard({ producto }: ProductCardProps) {
   return (
     <article className="group flex flex-col">
       <div className="relative w-full">
-        {/* Micro-placa minimalista blanca NEW en la esquina superior derecha */}
+        {/* Etiqueta minimalista con forma real de etiqueta boutique (SVG trazo fino) */}
         {producto.isNew && (
-          <div className="pointer-events-none absolute right-3.5 top-3.5 z-10 inline-flex items-center gap-1.5 border border-blush/80 bg-white/95 px-2.5 py-1 text-[9px] font-medium tracking-[0.24em] text-charcoal uppercase backdrop-blur-xs">
-            <span className="h-1.5 w-1.5 rounded-full bg-rose" />
-            <span>NEW</span>
+          <div className="pointer-events-none absolute right-3 top-3 z-10 flex items-center drop-shadow-xs transition-transform duration-300 group-hover:scale-105">
+            <div className="relative flex h-6 items-center pl-3.5 pr-2.5">
+              <svg
+                viewBox="0 0 68 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                className="absolute inset-0 h-full w-full"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M9 1H66C66.5523 1 67 1.44772 67 2V22C67 22.5523 66.5523 23 66 23H9L1.5 12L9 1Z"
+                  fill="rgba(255,255,255,0.95)"
+                  stroke="#D48A9B"
+                  strokeWidth="1"
+                />
+                <circle cx="9.5" cy="12" r="1.8" fill="#D48A9B" />
+              </svg>
+              <span className="relative z-10 pl-1 text-[9px] font-medium tracking-[0.24em] text-charcoal uppercase">
+                NEW
+              </span>
+            </div>
           </div>
         )}
 

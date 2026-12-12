@@ -19,7 +19,7 @@ export default function ProbadorIAPage() {
           <p className="text-[11px] font-medium tracking-[0.22em] text-rose uppercase">
             Atelier Aires
           </p>
-          <h1 className="mt-1 font-serif text-4xl text-charcoal sm:text-5xl">
+          <h1 className="mt-1 font-sans text-3xl font-light tracking-[0.12em] text-charcoal uppercase sm:text-4xl">
             Probador Virtual IA
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-warmgray">

@@ -24,15 +24,15 @@ const TABLA_CALZADO = [
 
 export default function GuiaDeTallasPage() {
   return (
-    <div className="mx-auto max-w-5xl space-y-12 px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-5xl space-y-14 px-4 py-12 sm:px-6 lg:px-8">
       <div className="border-b border-blush/70 pb-6">
-        <p className="text-[11px] tracking-[0.22em] text-warmgray uppercase">
+        <p className="text-[11px] tracking-[0.26em] text-warmgray uppercase">
           Calce & Medidas
         </p>
-        <h1 className="mt-1 font-serif text-4xl text-charcoal sm:text-5xl">
+        <h1 className="mt-2 font-sans text-3xl font-light tracking-[0.12em] text-charcoal uppercase sm:text-4xl">
           Guía de Tallas
         </h1>
-        <p className="mt-2 max-w-2xl text-sm text-warmgray">
+        <p className="mt-2.5 max-w-2xl text-sm font-light text-warmgray">
           Usa nuestra calculadora rápida o revisa las tablas referenciales para
           encontrar tu calce perfecto antes de reservar por Instagram DM.
         </p>
@@ -43,9 +43,9 @@ export default function GuiaDeTallasPage() {
 
       {/* Tablas */}
       <div className="grid gap-8 md:grid-cols-2">
-        <section className="overflow-hidden rounded-3xl border border-blush/70 bg-white">
+        <section className="overflow-hidden border border-blush/70 bg-white">
           <div className="border-b border-blush/60 bg-ivory/70 px-6 py-4">
-            <h2 className="font-serif text-2xl text-charcoal">
+            <h2 className="font-sans text-base font-light tracking-[0.14em] text-charcoal uppercase">
               Vestidos & Ropa Deportiva
             </h2>
           </div>
@@ -73,9 +73,9 @@ export default function GuiaDeTallasPage() {
           </div>
         </section>
 
-        <section className="overflow-hidden rounded-3xl border border-blush/70 bg-white">
+        <section className="overflow-hidden border border-blush/70 bg-white">
           <div className="border-b border-blush/60 bg-ivory/70 px-6 py-4">
-            <h2 className="font-serif text-2xl text-charcoal">
+            <h2 className="font-sans text-base font-light tracking-[0.14em] text-charcoal uppercase">
               Zapatos y Zapatillas
             </h2>
           </div>
