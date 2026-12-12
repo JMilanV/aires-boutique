@@ -256,40 +256,55 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Franja de Confianza */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <div className="grid gap-8 border border-blush/70 bg-white p-8 sm:grid-cols-3 sm:p-10">
-          <div className="flex items-start gap-4">
-            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-rose" />
-            <div>
-              <p className="font-serif text-2xl text-charcoal">Osorno, Chile</p>
-              <p className="mt-1.5 text-xs leading-relaxed text-warmgray">
-                Atención cercana y coordinación directa vía Instagram DM.
-              </p>
-            </div>
-          </div>
-          <div className="flex items-start gap-4">
-            <Truck className="mt-0.5 h-5 w-5 shrink-0 text-rose" />
-            <div>
-              <p className="font-serif text-2xl text-charcoal">
-                Envíos a todo Chile
-              </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-warmgray">
-                Despachos rápidos desde la Región de Los Lagos a tu ciudad.
-              </p>
-            </div>
-          </div>
-          <div className="flex items-start gap-4">
-            <CreditCard className="mt-0.5 h-5 w-5 shrink-0 text-rose" />
-            <div>
-              <p className="font-serif text-2xl text-charcoal">
-                Todo método de pago
-              </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-warmgray">
-                Transferencia, tarjetas de débito y crédito disponibles.
-              </p>
-            </div>
-          </div>
+      {/* Pilares de Servicio — Estilo Editorial */}
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <div className="grid grid-cols-1 divide-y divide-blush/60 border border-blush/70 bg-ivory/40 md:grid-cols-3 md:divide-x md:divide-y-0">
+          {[
+            {
+              num: "01",
+              icon: MapPin,
+              title: "Osorno, Chile",
+              desc: "Atención cercana, asesoría de calce y coordinación directa vía Instagram DM.",
+            },
+            {
+              num: "02",
+              icon: Truck,
+              title: "Envíos a todo Chile",
+              desc: "Despachos rápidos y seguros desde la Región de Los Lagos a tu ciudad.",
+            },
+            {
+              num: "03",
+              icon: CreditCard,
+              title: "Todo método de pago",
+              desc: "Transferencia, tarjetas de débito y crédito disponibles para tu compra.",
+            },
+          ].map((pillar) => {
+            const Icon = pillar.icon;
+            return (
+              <div
+                key={pillar.num}
+                className="group flex flex-col justify-between p-7 transition-colors duration-300 hover:bg-white sm:p-9 lg:p-10"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-blush bg-white text-rose shadow-xs transition-all duration-300 group-hover:scale-105 group-hover:border-rose">
+                    <Icon className="h-5 w-5 stroke-[1.35]" />
+                  </div>
+                  <span className="font-sans text-[10px] font-light tracking-[0.28em] text-warmgray/75">
+                    {pillar.num}
+                  </span>
+                </div>
+
+                <div className="mt-7">
+                  <h3 className="font-sans text-lg font-light tracking-[0.08em] text-charcoal uppercase sm:text-xl">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-2.5 text-xs font-light leading-relaxed text-warmgray sm:text-sm">
+                    {pillar.desc}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
     </div>
