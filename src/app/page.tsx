@@ -57,13 +57,13 @@ export default function HomePage() {
       <LookbookCarousel />
 
       {/* Colecciones en formato cuadrado grande */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
-        <div className="flex flex-col justify-between gap-4 border-b border-blush/60 pb-6 sm:flex-row sm:items-end">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
+        <div className="flex flex-col justify-between gap-4 border-b border-blush/60 pb-5 sm:flex-row sm:items-end sm:pb-6">
           <div>
             <p className="text-[11px] tracking-[0.28em] text-warmgray uppercase">
               Curaduría {BOUTIQUE_CONFIG.instagram.usuario}
             </p>
-            <h2 className="mt-2 font-sans text-3xl font-light tracking-[0.14em] text-charcoal uppercase sm:text-4xl">
+            <h2 className="mt-2 font-sans text-2xl font-light tracking-[0.14em] text-charcoal uppercase sm:text-4xl">
               Colecciones
             </h2>
           </div>
@@ -75,7 +75,7 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="mt-10 grid grid-cols-2 gap-5 sm:gap-7 md:grid-cols-3">
+        <div className="mt-8 grid grid-cols-2 gap-3.5 sm:mt-10 sm:gap-6 md:grid-cols-3 lg:gap-7">
           {CATEGORIAS.map((cat) => {
             const count = PRODUCTS.filter((p) => p.categoria === cat).length;
             const info = CATEGORY_SHOWCASE[cat];
@@ -91,21 +91,21 @@ export default function HomePage() {
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-charcoal/15 to-transparent transition-opacity duration-500 group-hover:from-charcoal/85" />
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5 text-white sm:p-6">
-                  <div>
-                    <p className="text-[10px] tracking-[0.24em] text-blush uppercase">
+                <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/20 to-transparent transition-opacity duration-500 group-hover:from-charcoal/85" />
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3.5 text-white sm:p-5 lg:p-6">
+                  <div className="min-w-0">
+                    <p className="text-[9px] tracking-[0.22em] text-blush uppercase sm:text-[10px] sm:tracking-[0.24em]">
                       {count} {count === 1 ? "pieza" : "piezas"}
                     </p>
-                    <h3 className="mt-1 font-sans text-lg font-light tracking-[0.08em] uppercase sm:text-xl">
+                    <h3 className="mt-0.5 truncate font-sans text-sm font-light tracking-[0.06em] uppercase sm:mt-1 sm:text-lg lg:text-xl lg:tracking-[0.08em]">
                       {cat}
                     </h3>
-                    <p className="mt-1 max-h-0 overflow-hidden text-[11px] font-light tracking-wide text-white/85 opacity-0 transition-all duration-500 group-hover:max-h-10 group-hover:opacity-100">
+                    <p className="mt-1 hidden max-h-0 overflow-hidden text-[11px] font-light tracking-wide text-white/85 opacity-0 transition-all duration-500 sm:block sm:group-hover:max-h-10 sm:group-hover:opacity-100">
                       {info.subtitle}
                     </p>
                   </div>
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/40 bg-white/10 backdrop-blur-xs transition-all duration-300 group-hover:border-rose group-hover:bg-rose">
-                    <ArrowUpRight className="h-4 w-4" />
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/40 bg-white/10 backdrop-blur-xs transition-all duration-300 group-hover:border-rose group-hover:bg-rose sm:h-10 sm:w-10">
+                    <ArrowUpRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   </span>
                 </div>
               </Link>
@@ -118,13 +118,13 @@ export default function HomePage() {
       <EditorialDivider />
 
       {/* Piezas Destacadas — Fotos cuadradas grandes */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
-        <div className="flex flex-col justify-between gap-4 border-b border-blush/60 pb-6 sm:flex-row sm:items-end">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
+        <div className="flex flex-col justify-between gap-4 border-b border-blush/60 pb-5 sm:flex-row sm:items-end sm:pb-6">
           <div>
             <p className="text-[11px] tracking-[0.28em] text-warmgray uppercase">
               Selección de Temporada
             </p>
-            <h2 className="mt-2 font-sans text-3xl font-light tracking-[0.14em] text-charcoal uppercase sm:text-4xl">
+            <h2 className="mt-2 font-sans text-2xl font-light tracking-[0.14em] text-charcoal uppercase sm:text-4xl">
               Piezas destacadas
             </h2>
           </div>
@@ -136,7 +136,7 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-x-7 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-2 gap-x-3.5 gap-y-8 sm:mt-12 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-3 lg:gap-x-7 lg:gap-y-14">
           {destacados.map((producto) => (
             <ProductCard key={producto.slug} producto={producto} />
           ))}
@@ -144,7 +144,7 @@ export default function HomePage() {
       </section>
 
       {/* Editorial Split — Shop the Look */}
-      <section className="border-t border-blush/60 bg-white py-20 lg:py-24">
+      <section className="border-t border-blush/60 bg-white py-14 sm:py-20 lg:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-8">
           <div className="lg:col-span-7">
             <Link
@@ -228,7 +228,7 @@ export default function HomePage() {
 
       {/* Banner Probador Virtual con Silueta Femenina */}
       <section className="border-y border-blush/60 bg-ivory">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 px-4 py-20 text-center sm:px-6 md:flex-row md:text-left lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 px-4 py-14 text-center sm:px-6 sm:py-20 md:flex-row md:text-left lg:px-8">
           <div className="flex flex-col items-center gap-6 md:flex-row">
             <div className="flex h-24 w-20 shrink-0 items-center justify-center rounded-full border border-rose/40 bg-white text-rose shadow-xs">
               <WomanSilhouetteIcon className="h-14 w-10" />

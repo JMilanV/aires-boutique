@@ -165,7 +165,7 @@ export function CatalogClient() {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-x-3.5 gap-y-8 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-3">
           {filteredProducts.map((producto) => (
             <ProductCard key={producto.slug} producto={producto} />
           ))}

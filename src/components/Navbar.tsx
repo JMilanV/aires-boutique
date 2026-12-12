@@ -73,14 +73,14 @@ export function Navbar() {
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label="Abrir menú de navegación"
-              className="inline-flex items-center justify-center rounded-full p-2 text-charcoal transition hover:bg-ivory md:hidden"
+              className="inline-flex items-center justify-center rounded-full p-2 text-charcoal transition hover:bg-ivory lg:hidden"
             >
               <Menu className="h-5 w-5 stroke-[1.5]" />
             </button>
 
             <nav
               aria-label="Navegación izquierda"
-              className="hidden items-center gap-7 md:flex"
+              className="hidden items-center gap-5 xl:gap-7 lg:flex"
             >
               {LEFT_LINKS.map((link) => {
                 const isActive =
@@ -149,11 +149,11 @@ export function Navbar() {
             </Link>
           </div>
 
-          {/* Columna Derecha: Links derechos desktop + Silueta Probador móvil */}
-          <div className="flex items-center justify-end gap-6">
+          {/* Columna Derecha: Links derechos desktop + Silueta Probador móvil/tablet */}
+          <div className="flex items-center justify-end gap-2 sm:gap-3 lg:gap-5 xl:gap-6">
             <nav
               aria-label="Navegación derecha"
-              className="hidden items-center gap-7 md:flex"
+              className="hidden items-center gap-5 xl:gap-7 lg:flex"
             >
               {RIGHT_LINKS.map((link) => {
                 const isActive = pathname.startsWith(link.href);
@@ -184,7 +184,7 @@ export function Navbar() {
                 href={BOUTIQUE_CONFIG.instagram.urlPerfil}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden text-[11px] tracking-[0.18em] text-warmgray uppercase transition hover:text-rose lg:inline-block"
+                className="hidden text-[11px] tracking-[0.18em] text-warmgray uppercase transition hover:text-rose xl:inline-block"
               >
                 {BOUTIQUE_CONFIG.instagram.usuario}
               </a>
@@ -205,11 +205,11 @@ export function Navbar() {
               )}
             </button>
 
-            {/* Acceso rápido móvil con silueta femenina */}
+            {/* Acceso rápido móvil y tablet con silueta femenina */}
             <Link
               href="/probador-ia"
               aria-label="Ir al Probador Virtual"
-              className="inline-flex items-center gap-1.5 rounded-full border border-blush bg-ivory px-3 py-1.5 text-[10px] font-medium tracking-[0.16em] text-charcoal uppercase transition hover:border-rose md:hidden"
+              className="inline-flex items-center gap-1.5 rounded-full border border-blush bg-ivory px-2.5 py-1.5 text-[10px] font-medium tracking-[0.14em] text-charcoal uppercase transition hover:border-rose sm:px-3 sm:tracking-[0.16em] lg:hidden"
             >
               <WomanSilhouetteIcon className="h-4 w-3 text-rose" />
               <span>Probar</span>
@@ -218,10 +218,10 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* Drawer Móvil Elegante */}
+      {/* Drawer Móvil y Tablet Elegante */}
       {drawerOpen && (
         <div
-          className="fixed inset-0 z-50 md:hidden"
+          className="fixed inset-0 z-50 lg:hidden"
           role="dialog"
           aria-modal="true"
         >
@@ -258,7 +258,7 @@ export function Navbar() {
                     <Link
                       key={link.href}
                       href={link.href}
-                      className={`flex items-center justify-between border-b border-blush/40 pb-3 font-serif text-2xl tracking-wide transition ${
+                      className={`flex items-center justify-between border-b border-blush/40 pb-3.5 font-sans text-xl font-light tracking-[0.06em] transition ${
                         isActive ? "text-rose" : "text-charcoal hover:text-rose"
                       }`}
                     >
@@ -276,7 +276,7 @@ export function Navbar() {
               <p className="font-medium tracking-wider text-charcoal uppercase">
                 {BOUTIQUE_CONFIG.ubicacion}
               </p>
-              <div className="flex items-center gap-4">
+              <div className="flex flex-wrap items-center gap-4">
                 <a
                   href={BOUTIQUE_CONFIG.instagram.urlPerfil}
                   target="_blank"
@@ -292,6 +292,14 @@ export function Navbar() {
                   className="underline decoration-rose/50 underline-offset-4 hover:text-charcoal"
                 >
                   Facebook
+                </a>
+                <a
+                  href={BOUTIQUE_CONFIG.tiktok.urlPerfil}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-rose/50 underline-offset-4 hover:text-charcoal"
+                >
+                  TikTok
                 </a>
               </div>
             </div>

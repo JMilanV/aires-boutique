@@ -35,7 +35,7 @@ export function ProductCard({ producto }: ProductCardProps) {
       <div className="relative w-full">
         {/* Etiqueta colgante minimalista de atelier */}
         {producto.isNew && (
-          <div className="pointer-events-none absolute -top-1.5 right-3 z-20 origin-top -rotate-2 drop-shadow-[0_6px_14px_rgba(34,32,33,0.12)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-3">
+          <div className="pointer-events-none absolute -top-1.5 right-2 sm:right-3 z-20 origin-top scale-90 sm:scale-100 -rotate-2 drop-shadow-[0_6px_14px_rgba(34,32,33,0.12)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-3">
             <div className="relative h-[56px] w-[28px]">
               <svg
                 width="28"
@@ -139,27 +139,27 @@ export function ProductCard({ producto }: ProductCardProps) {
             )}
           </div>
 
-          {/* Barra editorial deslizante en hover */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-full items-center justify-between border-t border-white/15 bg-charcoal/85 px-4 py-3 text-[10px] tracking-[0.22em] text-white uppercase backdrop-blur-xs transition-transform duration-300 ease-out group-hover:translate-y-0">
+          {/* Barra editorial deslizante en hover (desktop/tablet) */}
+          <div className="pointer-events-none hidden sm:flex absolute inset-x-0 bottom-0 translate-y-full items-center justify-between border-t border-white/15 bg-charcoal/85 px-4 py-3 text-[10px] tracking-[0.22em] text-white uppercase backdrop-blur-xs transition-transform duration-300 ease-out group-hover:translate-y-0">
             <span>Ver pieza</span>
             <ArrowUpRight className="h-3.5 w-3.5 text-blush" />
           </div>
         </Link>
       </div>
 
-      <div className="mt-4 flex flex-col gap-1.5">
-        <div className="flex items-center justify-between text-[10px] font-light tracking-[0.22em] text-warmgray uppercase">
-          <span>{producto.categoria}</span>
-          <span>{producto.tallasDisponibles.join(" · ")}</span>
+      <div className="mt-3 sm:mt-4 flex flex-col gap-1 sm:gap-1.5">
+        <div className="flex items-center justify-between gap-2 text-[9px] sm:text-[10px] font-light tracking-[0.18em] sm:tracking-[0.22em] text-warmgray uppercase">
+          <span className="truncate">{producto.categoria}</span>
+          <span className="hidden sm:inline shrink-0">{producto.tallasDisponibles.join(" · ")}</span>
         </div>
-        <div className="flex items-baseline justify-between gap-3 border-b border-blush/40 pb-2.5">
+        <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3 border-b border-blush/40 pb-2 sm:pb-2.5">
           <Link
             href={`/producto/${producto.slug}`}
-            className="font-sans text-base font-light tracking-[0.04em] text-charcoal transition group-hover:text-rose sm:text-lg"
+            className="line-clamp-2 font-sans text-sm sm:text-base lg:text-lg font-light tracking-[0.03em] text-charcoal transition group-hover:text-rose"
           >
             {producto.nombre}
           </Link>
-          <span className="shrink-0 text-sm font-normal tracking-wider text-charcoal">
+          <span className="shrink-0 text-xs sm:text-sm font-normal tracking-wider text-charcoal">
             {formatCLP(producto.precioCLP)}
           </span>
         </div>

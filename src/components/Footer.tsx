@@ -5,9 +5,9 @@ import { BOUTIQUE_CONFIG } from "@/config/boutique";
 export function Footer() {
   return (
     <footer className="border-t border-blush/70 bg-ivory text-charcoal">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-4">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-12">
+          <div className="sm:col-span-2 lg:col-span-4">
             <img
               src={BOUTIQUE_CONFIG.logo}
               alt={BOUTIQUE_CONFIG.nombre}
@@ -19,7 +19,7 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="space-y-3 text-xs md:col-span-3">
+          <div className="space-y-3 text-xs lg:col-span-3">
             <p className="text-[10px] font-medium tracking-[0.24em] text-warmgray uppercase">
               Tienda
             </p>
@@ -50,7 +50,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="space-y-3 text-xs md:col-span-3">
+          <div className="space-y-3 text-xs lg:col-span-3">
             <p className="text-[10px] font-medium tracking-[0.24em] text-warmgray uppercase">
               Atención
             </p>
@@ -62,7 +62,7 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="space-y-3 text-xs md:col-span-2">
+          <div className="space-y-3 text-xs lg:col-span-2">
             <p className="text-[10px] font-medium tracking-[0.24em] text-warmgray uppercase">
               Redes
             </p>

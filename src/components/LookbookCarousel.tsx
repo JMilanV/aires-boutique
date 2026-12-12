@@ -102,15 +102,15 @@ export function LookbookCarousel() {
   return (
     <section
       aria-label="Lookbook Aires Boutique"
-      className="relative w-full overflow-hidden border-b border-blush/50 bg-ivory py-8 sm:py-10"
+      className="relative w-full overflow-hidden border-b border-blush/50 bg-ivory py-6 sm:py-8 lg:py-10"
     >
       <div className="lookbook-mask overflow-hidden">
-        <div className="animate-lookbook gap-5 px-4 sm:gap-7">
+        <div className="animate-lookbook gap-4 px-3 sm:gap-6 sm:px-4">
           {track.map((slide, index) => (
             <Link
               key={`${slide.slug}-${index}`}
               href={`/producto/${slide.slug}`}
-              className="group relative block h-[58vh] min-h-[380px] max-h-[580px] w-[74vw] shrink-0 overflow-hidden border border-blush/50 bg-white shadow-xs transition-all duration-700 hover:border-rose/60 hover:shadow-md sm:w-[44vw] md:w-[30vw] lg:w-[23vw]"
+              className="group relative block h-[52vh] min-h-[320px] max-h-[540px] w-[72vw] shrink-0 overflow-hidden border border-blush/50 bg-white shadow-xs transition-all duration-700 hover:border-rose/60 hover:shadow-md sm:h-[56vh] sm:min-h-[360px] sm:w-[46vw] md:w-[38vw] lg:w-[26vw] xl:w-[23vw]"
             >
               <img
                 src={slide.image}
@@ -118,19 +118,19 @@ export function LookbookCarousel() {
                 className="h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
               />
 
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-charcoal/70 via-charcoal/20 to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-95" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-charcoal/75 via-charcoal/25 to-transparent opacity-85 transition-opacity duration-500 sm:opacity-65 sm:group-hover:opacity-95" />
 
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5 text-white">
-                <div className="translate-y-1 transition-transform duration-500 group-hover:translate-y-0">
-                  <p className="text-[10px] tracking-[0.26em] text-blush uppercase">
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4 text-white sm:p-5">
+                <div className="min-w-0 sm:translate-y-1 sm:transition-transform sm:duration-500 sm:group-hover:translate-y-0">
+                  <p className="text-[9px] tracking-[0.24em] text-blush uppercase sm:text-[10px] sm:tracking-[0.26em]">
                     {slide.category}
                   </p>
-                  <p className="mt-1 font-sans text-base font-light tracking-[0.06em] sm:text-lg">
+                  <p className="mt-0.5 truncate font-sans text-sm font-light tracking-[0.04em] sm:mt-1 sm:text-base lg:text-lg">
                     {slide.title}
                   </p>
                 </div>
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/40 bg-white/10 opacity-85 backdrop-blur-xs transition-all duration-300 group-hover:scale-105 group-hover:border-rose group-hover:bg-rose group-hover:opacity-100">
-                  <ArrowUpRight className="h-4 w-4" />
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/40 bg-white/10 opacity-90 backdrop-blur-xs transition-all duration-300 group-hover:scale-105 group-hover:border-rose group-hover:bg-rose group-hover:opacity-100 sm:h-9 sm:w-9">
+                  <ArrowUpRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 </span>
               </div>
             </Link>

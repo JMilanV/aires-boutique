@@ -252,7 +252,7 @@ export function ProductDetailClient({ producto }: ProductDetailClientProps) {
           </Link>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-3">
+        <div className="mt-8 grid grid-cols-2 gap-x-3.5 gap-y-8 md:grid-cols-3 md:gap-x-6 md:gap-y-10">
           {complementary.map((item) => (
             <ProductCard key={item.slug} producto={item} />
           ))}
@@ -260,7 +260,7 @@ export function ProductDetailClient({ producto }: ProductDetailClientProps) {
       </section>
 
       {/* Barra fija inferior en móvil (para tráfico de TikTok / Instagram) */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-blush/70 bg-white/95 px-4 py-3 backdrop-blur-md md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-blush/70 bg-white/95 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="truncate text-xs font-light text-charcoal">
@@ -270,7 +270,7 @@ export function ProductDetailClient({ producto }: ProductDetailClientProps) {
               {formatCLP(producto.precioCLP)} · Talla {selectedSize}
             </p>
           </div>
-          <div className="w-44 shrink-0">
+          <div className="w-36 shrink-0 sm:w-44">
             <InstagramDMButton
               nombreProducto={producto.nombre}
               tallaSeleccionada={selectedSize}

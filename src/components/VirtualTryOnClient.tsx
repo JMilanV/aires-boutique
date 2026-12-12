@@ -157,7 +157,7 @@ export function VirtualTryOnClient() {
   return (
     <div className="space-y-8">
       {/* Indicador de 3 pasos progresivos */}
-      <div className="grid grid-cols-3 gap-2 rounded-2xl border border-blush/70 bg-ivory/70 p-2 sm:gap-3">
+      <div className="grid grid-cols-3 gap-1.5 rounded-2xl border border-blush/70 bg-ivory/70 p-1.5 sm:gap-3 sm:p-2">
         {[
           { num: 1 as const, label: "1. Prenda y Talla" },
           { num: 2 as const, label: "2. Tu Fotografía" },
@@ -174,7 +174,7 @@ export function VirtualTryOnClient() {
                   setStep(item.num);
                 }
               }}
-              className={`flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-center text-[11px] font-medium tracking-wider uppercase transition sm:text-xs ${
+              className={`flex items-center justify-center gap-1.5 rounded-xl px-1.5 py-2 text-center text-[10px] font-medium leading-tight tracking-wide uppercase transition sm:gap-2 sm:px-3 sm:py-2.5 sm:text-xs sm:tracking-wider ${
                 active
                   ? "bg-charcoal text-white shadow-xs"
                   : completed
@@ -530,7 +530,7 @@ export function VirtualTryOnClient() {
               </p>
             </div>
           ) : result ? (
-            <div className="grid gap-8 rounded-3xl border border-blush/70 bg-ivory/50 p-5 sm:p-8 md:grid-cols-12">
+            <div className="grid gap-8 rounded-3xl border border-blush/70 bg-ivory/50 p-4 sm:p-8 lg:grid-cols-12">
               {/* Visor de resultado en escena Atelier */}
               <div className="space-y-4 md:col-span-6">
                 {result.mode === "live" || !userImagePreview ? (
