@@ -1,12 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Ruler } from "lucide-react";
-import { WomanSilhouetteIcon } from "@/components/WomanSilhouetteIcon";
-import type { Producto } from "@/data/products";
+import { ArrowLeft, Heart, Maximize2, Ruler, X } from "lucide-react";
+import { PRODUCTS, type Producto } from "@/data/products";
 import { formatCLP } from "@/config/boutique";
 import { InstagramDMButton } from "@/components/InstagramDMButton";
+import { WomanSilhouetteIcon } from "@/components/WomanSilhouetteIcon";
+import { ProductCard } from "@/components/ProductCard";
+import { useWishlist } from "@/components/WishlistContext";
+import { useToast } from "@/components/ToastContext";
 
 interface ProductDetailClientProps {
   producto: Producto;
@@ -17,11 +20,33 @@ export function ProductDetailClient({ producto }: ProductDetailClientProps) {
   const [selectedSize, setSelectedSize] = useState(
     producto.tallasDisponibles[0] ?? "Única"
   );
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+
+  const { isSaved, toggleItem } = useWishlist();
+  const { showToast } = useToast();
+  const saved = isSaved(producto.slug);
 
   const medidasActuales = producto.medidasPorTalla[selectedSize];
 
+  // Sugerir 3 piezas complementarias de otras categorías ("Completa el look")
+  const complementary = useMemo(() => {
+    const others = PRODUCTS.filter(
+      (p) => p.slug !== producto.slug && p.categoria !== producto.categoria
+    );
+    return others.slice(0, 3);
+  }, [producto.slug, producto.categoria]);
+
+  const handleToggleWishlist = () => {
+    toggleItem(producto.slug);
+    showToast(
+      saved
+        ? "Quitado de Mi Selección."
+        : `${producto.nombre} guardado en Mi Selección.`
+    );
+  };
+
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+    <div className="mx-auto max-w-6xl px-4 py-8 pb-24 sm:px-6 md:pb-12 lg:px-8 lg:py-12">
       <Link
         href="/catalogo"
         className="inline-flex items-center gap-2 text-xs tracking-[0.16em] text-warmgray uppercase transition hover:text-rose"
@@ -31,14 +56,23 @@ export function ProductDetailClient({ producto }: ProductDetailClientProps) {
       </Link>
 
       <div className="mt-6 grid gap-10 lg:grid-cols-2 lg:gap-14">
-        {/* Galería */}
+        {/* Galería con Lightbox al hacer clic */}
         <div className="space-y-3">
-          <div className="aspect-[3/4] overflow-hidden rounded-3xl bg-ivory">
+          <div className="group relative aspect-[3/4] overflow-hidden border border-blush/50 bg-ivory">
             <img
               src={producto.imagenes[selectedImage] ?? producto.imagenes[0]}
               alt={producto.nombre}
-              className="h-full w-full object-cover"
+              onClick={() => setLightboxOpen(true)}
+              className="h-full w-full cursor-zoom-in object-cover transition-transform duration-700 group-hover:scale-[1.02]"
             />
+            <button
+              type="button"
+              onClick={() => setLightboxOpen(true)}
+              aria-label="Ampliar fotografía"
+              className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full border border-blush/70 bg-white/90 text-charcoal shadow-xs backdrop-blur-xs transition hover:border-rose hover:text-rose"
+            >
+              <Maximize2 className="h-4 w-4 stroke-[1.5]" />
+            </button>
           </div>
 
           {producto.imagenes.length > 1 && (
@@ -48,7 +82,7 @@ export function ProductDetailClient({ producto }: ProductDetailClientProps) {
                   key={img}
                   type="button"
                   onClick={() => setSelectedImage(idx)}
-                  className={`aspect-[3/4] w-20 overflow-hidden rounded-xl border-2 transition ${
+                  className={`aspect-[3/4] w-20 overflow-hidden border-2 transition ${
                     selectedImage === idx
                       ? "border-rose"
                       : "border-transparent opacity-70 hover:opacity-100"
@@ -68,13 +102,30 @@ export function ProductDetailClient({ producto }: ProductDetailClientProps) {
         {/* Información y acciones */}
         <div className="flex flex-col justify-center space-y-6">
           <div>
-            <p className="text-[11px] tracking-[0.22em] text-warmgray uppercase">
-              {producto.categoria}
-            </p>
-            <h1 className="mt-1.5 font-serif text-3xl text-charcoal sm:text-4xl">
+            <div className="flex items-center justify-between gap-4">
+              <p className="text-[11px] tracking-[0.22em] text-warmgray uppercase">
+                {producto.categoria}
+              </p>
+              <button
+                type="button"
+                onClick={handleToggleWishlist}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[10px] tracking-[0.16em] uppercase transition ${
+                  saved
+                    ? "border-rose bg-rose text-white"
+                    : "border-blush bg-ivory text-charcoal hover:border-rose"
+                }`}
+              >
+                <Heart
+                  className={`h-3.5 w-3.5 ${saved ? "fill-current" : "stroke-[1.5]"}`}
+                />
+                <span>{saved ? "Guardado" : "Guardar"}</span>
+              </button>
+            </div>
+
+            <h1 className="mt-2 font-sans text-3xl font-light tracking-[0.04em] text-charcoal sm:text-4xl">
               {producto.nombre}
             </h1>
-            <p className="mt-3 text-xl font-medium text-charcoal">
+            <p className="mt-3 text-xl font-normal tracking-wide text-charcoal">
               {formatCLP(producto.precioCLP)}
             </p>
           </div>
@@ -181,6 +232,78 @@ export function ProductDetailClient({ producto }: ProductDetailClientProps) {
           </p>
         </div>
       </div>
+
+      {/* Completa el Look */}
+      <section className="mt-20 border-t border-blush/60 pt-14">
+        <div className="flex items-end justify-between border-b border-blush/50 pb-4">
+          <div>
+            <p className="text-[11px] tracking-[0.24em] text-warmgray uppercase">
+              Sugerencias Aires
+            </p>
+            <h2 className="mt-1 font-sans text-2xl font-light tracking-[0.12em] text-charcoal uppercase sm:text-3xl">
+              Completa el look
+            </h2>
+          </div>
+          <Link
+            href="/catalogo"
+            className="text-xs tracking-[0.16em] text-charcoal uppercase hover:text-rose"
+          >
+            Ver todo →
+          </Link>
+        </div>
+
+        <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-3">
+          {complementary.map((item) => (
+            <ProductCard key={item.slug} producto={item} />
+          ))}
+        </div>
+      </section>
+
+      {/* Barra fija inferior en móvil (para tráfico de TikTok / Instagram) */}
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-blush/70 bg-white/95 px-4 py-3 backdrop-blur-md md:hidden">
+        <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="truncate text-xs font-light text-charcoal">
+              {producto.nombre}
+            </p>
+            <p className="text-xs font-medium text-charcoal">
+              {formatCLP(producto.precioCLP)} · Talla {selectedSize}
+            </p>
+          </div>
+          <div className="w-44 shrink-0">
+            <InstagramDMButton
+              nombreProducto={producto.nombre}
+              tallaSeleccionada={selectedSize}
+              className="py-2.5 text-[10px]"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Lightbox para ampliar fotografía */}
+      {lightboxOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/85 p-4 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setLightboxOpen(false)}
+        >
+          <button
+            type="button"
+            onClick={() => setLightboxOpen(false)}
+            aria-label="Cerrar vista ampliada"
+            className="absolute right-5 top-5 rounded-full bg-white/15 p-2.5 text-white transition hover:bg-rose"
+          >
+            <X className="h-5 w-5" />
+          </button>
+          <img
+            src={producto.imagenes[selectedImage] ?? producto.imagenes[0]}
+            alt={producto.nombre}
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-[88vh] max-w-full object-contain shadow-2xl"
+          />
+        </div>
+      )}
     </div>
   );
 }

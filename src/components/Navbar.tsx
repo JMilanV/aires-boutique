@@ -3,9 +3,10 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Heart, Menu, X } from "lucide-react";
 import { BOUTIQUE_CONFIG } from "@/config/boutique";
 import { WomanSilhouetteIcon } from "@/components/WomanSilhouetteIcon";
+import { useWishlist } from "@/components/WishlistContext";
 
 const LEFT_LINKS = [
   { href: "/", label: "Inicio" },
@@ -30,6 +31,7 @@ export function Navbar() {
   const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { items, setDrawerOpen: setWishlistOpen } = useWishlist();
 
   useEffect(() => {
     const onScroll = () => {
@@ -187,6 +189,21 @@ export function Navbar() {
                 {BOUTIQUE_CONFIG.instagram.usuario}
               </a>
             </nav>
+
+            {/* Botón Mi Selección (Favoritos) */}
+            <button
+              type="button"
+              onClick={() => setWishlistOpen(true)}
+              aria-label="Abrir Mi Selección"
+              className="relative inline-flex items-center justify-center rounded-full p-2 text-charcoal transition hover:bg-ivory hover:text-rose"
+            >
+              <Heart className="h-4 w-4 stroke-[1.5]" />
+              {items.length > 0 && (
+                <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-rose px-1 text-[9px] font-medium text-white">
+                  {items.length}
+                </span>
+              )}
+            </button>
 
             {/* Acceso rápido móvil con silueta femenina */}
             <Link

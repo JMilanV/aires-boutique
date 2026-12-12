@@ -1,22 +1,41 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Heart } from "lucide-react";
 import type { Producto } from "@/data/products";
 import { formatCLP } from "@/config/boutique";
 import { SparkleCluster } from "@/components/EditorialDivider";
+import { useWishlist } from "@/components/WishlistContext";
+import { useToast } from "@/components/ToastContext";
 
 interface ProductCardProps {
   producto: Producto;
 }
 
 export function ProductCard({ producto }: ProductCardProps) {
+  const { isSaved, toggleItem } = useWishlist();
+  const { showToast } = useToast();
+  const saved = isSaved(producto.slug);
+  const hasSecondImage = producto.imagenes.length > 1;
+
+  const handleToggleSave = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    toggleItem(producto.slug);
+    showToast(
+      saved
+        ? `Quitado de Mi Selección.`
+        : `${producto.nombre} guardado en Mi Selección.`
+    );
+  };
+
   return (
     <article className="group flex flex-col">
       <div className="relative w-full">
         {/* Cinta satinada costurada con pliegue 3D exacto y destello sutil */}
         {producto.isNew && (
           <div className="pointer-events-none absolute -right-2 -top-2 z-20 h-32 w-32 overflow-hidden">
-            {/* Pliegues geométricos exactos por detrás del borde */}
             <span
               aria-hidden="true"
               className="absolute left-[22px] top-0 h-2 w-2.5 bg-[#9E5668]"
@@ -27,8 +46,7 @@ export function ProductCard({ producto }: ProductCardProps) {
               className="absolute bottom-[22px] right-0 h-2.5 w-2 bg-[#9E5668]"
               style={{ clipPath: "polygon(0 0, 100% 0, 0 100%)" }}
             />
-            {/* Banda diagonal principal con costura y destello al hacer hover */}
-            <div className="absolute -right-10 top-7 w-40 rotate-45 overflow-hidden bg-gradient-to-r from-[#FDF1F4] via-[#F2CCD6] to-[#DC92A4] py-1.5 text-center shadow-[0_8px_18px_-4px_rgba(158,86,104,0.45)]">
+            <div className="relative -right-10 top-7 w-40 rotate-45 overflow-hidden bg-gradient-to-r from-[#FDF1F4] via-[#F2CCD6] to-[#DC92A4] py-1.5 text-center shadow-[0_8px_18px_-4px_rgba(158,86,104,0.45)]">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-y-0 -left-full w-1/2 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/55 to-transparent transition-transform duration-1000 ease-out group-hover:translate-x-[320%]"
@@ -46,15 +64,45 @@ export function ProductCard({ producto }: ProductCardProps) {
           href={`/producto/${producto.slug}`}
           className="relative block aspect-square w-full overflow-hidden border border-blush/50 bg-ivory transition-colors duration-500 group-hover:border-rose/50"
         >
+          {/* Imagen principal */}
           <img
             src={producto.imagenes[0]}
             alt={producto.nombre}
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+            className={`h-full w-full object-cover transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 ${
+              hasSecondImage ? "group-hover:opacity-0" : ""
+            }`}
           />
 
-          {/* Etiquetas superiores discretas a la izquierda */}
-          <div className="absolute left-3.5 top-3.5 flex flex-wrap gap-1.5">
+          {/* Segunda foto en hover (Hover Swap) si existe */}
+          {hasSecondImage && (
+            <img
+              src={producto.imagenes[1]}
+              alt={`${producto.nombre} vista alternativa`}
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover opacity-0 transition-all duration-700 ease-out group-hover:scale-105 group-hover:opacity-100"
+            />
+          )}
+
+          {/* Etiquetas superiores discretas a la izquierda + botón guardar */}
+          <div className="absolute left-3.5 top-3.5 z-10 flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={handleToggleSave}
+              aria-label={
+                saved ? "Quitar de Mi Selección" : "Guardar en Mi Selección"
+              }
+              className={`flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur-xs transition ${
+                saved
+                  ? "border-rose bg-rose text-white shadow-xs"
+                  : "border-blush/70 bg-white/90 text-charcoal hover:border-rose hover:text-rose"
+              }`}
+            >
+              <Heart
+                className={`h-3.5 w-3.5 ${saved ? "fill-current" : "stroke-[1.6]"}`}
+              />
+            </button>
+
             {producto.etiqueta && (
               <span className="border border-blush/60 bg-white/95 px-3 py-1 text-[9px] font-medium tracking-[0.2em] text-charcoal uppercase backdrop-blur-xs">
                 {producto.etiqueta}

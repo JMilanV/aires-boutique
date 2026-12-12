@@ -140,6 +140,89 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Editorial Split — Shop the Look */}
+      <section className="border-t border-blush/60 bg-white py-20 lg:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-8">
+          <div className="lg:col-span-7">
+            <Link
+              href="/producto/vestido-largo-celeste-hielo"
+              className="group relative block aspect-[4/5] overflow-hidden border border-blush/50 bg-ivory"
+            >
+              <img
+                src="/productos/vestido-celeste-hielo.jpg"
+                alt="Editorial Aires — Look de Gala"
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+              />
+              <div className="absolute bottom-5 left-5 border border-white/60 bg-white/90 px-4 py-2 text-[10px] tracking-[0.24em] text-charcoal uppercase backdrop-blur-xs">
+                Edit de Gala · @airesbq.cl
+              </div>
+            </Link>
+          </div>
+
+          <div className="space-y-6 lg:col-span-5">
+            <div>
+              <p className="text-[11px] tracking-[0.26em] text-rose uppercase">
+                Completa el Look
+              </p>
+              <h2 className="mt-2 font-sans text-3xl font-light tracking-[0.1em] text-charcoal uppercase sm:text-4xl">
+                Curaduría de Noche
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-warmgray">
+                Combina siluetas de gala con carteras estructuradas y gafas de
+                diseñador disponibles ahora en Aires Boutique.
+              </p>
+            </div>
+
+            <div className="divide-y divide-blush/60 border-y border-blush/60">
+              {[
+                {
+                  slug: "vestido-largo-celeste-hielo",
+                  img: "/productos/vestido-celeste-hielo.jpg",
+                  title: "Vestido Largo Celeste Hielo",
+                  sub: "Vestidos · Tallas XS / S",
+                },
+                {
+                  slug: "cartera-curva-blanca-texturizada",
+                  img: "/productos/cartera-curva-blanca.jpg",
+                  title: "Cartera Curva Blanca Texturizada",
+                  sub: "Carteras · $180.000",
+                },
+                {
+                  slug: "gafas-fendi-negro-dorado",
+                  img: "/productos/gafas-fendi-negra.jpg",
+                  title: "Gafas Fendi Negro & Dorado",
+                  sub: "Gafas · Consultar valor",
+                },
+              ].map((piece) => (
+                <Link
+                  key={piece.slug}
+                  href={`/producto/${piece.slug}`}
+                  className="group flex items-center gap-4 py-4 transition hover:bg-ivory/60"
+                >
+                  <div className="h-16 w-16 shrink-0 overflow-hidden border border-blush/50 bg-ivory">
+                    <img
+                      src={piece.img}
+                      alt={piece.title}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-light tracking-wide text-charcoal group-hover:text-rose">
+                      {piece.title}
+                    </p>
+                    <p className="mt-0.5 text-[11px] tracking-wider text-warmgray uppercase">
+                      {piece.sub}
+                    </p>
+                  </div>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-warmgray transition group-hover:text-rose" />
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Banner Probador Virtual con Silueta Femenina */}
       <section className="border-y border-blush/60 bg-ivory">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 px-4 py-20 text-center sm:px-6 md:flex-row md:text-left lg:px-8">
