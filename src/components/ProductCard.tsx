@@ -35,55 +35,51 @@ export function ProductCard({ producto }: ProductCardProps) {
       <div className="relative w-full">
         {/* Etiqueta colgante minimalista de atelier */}
         {producto.isNew && (
-          <div className="pointer-events-none absolute -top-1.5 right-3 z-20 origin-top -rotate-2 drop-shadow-[0_4px_10px_rgba(34,32,33,0.10)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-3">
-            <svg
-              width="26"
-              height="52"
-              viewBox="0 0 26 52"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              {/* Hilo fino superior */}
-              <path
-                d="M13 0V11.5"
-                stroke="#B88793"
-                strokeWidth="0.9"
-                strokeLinecap="round"
-              />
-
-              {/* Cuerpo minimalista papel marfil */}
-              <path
-                d="M7 9H19L24 14.5V49.5C24 50.3284 23.3284 51 22.5 51H3.5C2.67157 51 2 50.3284 2 49.5V14.5L7 9Z"
-                fill="#FAF8F6"
-                stroke="#DFC4CC"
-                strokeWidth="0.85"
-              />
-
-              {/* Ojalillo sutil */}
-              <circle
-                cx="13"
-                cy="14.5"
-                r="1.7"
-                fill="#FFFFFF"
-                stroke="#C996A3"
-                strokeWidth="0.85"
-              />
-
-              {/* Tipografía vertical NEW */}
-              <text
-                x="13"
-                y="34"
-                textAnchor="middle"
-                fill="#222021"
-                fontSize="6.5"
-                fontWeight="500"
-                letterSpacing="2.4"
-                transform="rotate(90 13 34)"
+          <div className="pointer-events-none absolute -top-1.5 right-3 z-20 origin-top -rotate-2 drop-shadow-[0_6px_14px_rgba(34,32,33,0.12)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-3">
+            <div className="relative h-[56px] w-[28px]">
+              <svg
+                width="28"
+                height="56"
+                viewBox="0 0 28 56"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                className="block h-full w-full"
               >
-                NEW
-              </text>
-            </svg>
+                {/* Hilo fino superior */}
+                <path
+                  d="M14 0V11"
+                  stroke="#B88793"
+                  strokeWidth="1"
+                  strokeLinecap="round"
+                />
+
+                {/* Cuerpo minimalista papel marfil */}
+                <path
+                  d="M7.5 8H20.5L26 14V53.5C26 54.3284 25.3284 55 24.5 55H3.5C2.67157 55 2 54.3284 2 53.5V14L7.5 8Z"
+                  fill="#FAF8F6"
+                  stroke="#DFC4CC"
+                  strokeWidth="0.9"
+                />
+
+                {/* Ojalillo metálico sutil */}
+                <circle
+                  cx="14"
+                  cy="14.5"
+                  r="1.8"
+                  fill="#FFFFFF"
+                  stroke="#C996A3"
+                  strokeWidth="0.9"
+                />
+              </svg>
+
+              {/* Tipografía NEW centrada ópticamente */}
+              <div className="absolute inset-x-0 top-[19px] bottom-[2px] flex items-center justify-center">
+                <span className="rotate-90 font-sans text-[8.5px] font-semibold leading-none tracking-[0.22em] pl-[0.22em] text-charcoal select-none">
+                  NEW
+                </span>
+              </div>
+            </div>
           </div>
         )}
 
