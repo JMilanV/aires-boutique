@@ -33,95 +33,56 @@ export function ProductCard({ producto }: ProductCardProps) {
   return (
     <article className="group flex flex-col">
       <div className="relative w-full">
-        {/* Etiqueta colgante de lujo (hang-tag SVG con cordón, ojalillo y balanceo natural) */}
+        {/* Etiqueta colgante minimalista de atelier */}
         {producto.isNew && (
-          <div className="pointer-events-none absolute -top-2.5 right-3.5 z-20 origin-top -rotate-6 drop-shadow-[0_10px_18px_rgba(194,114,133,0.38)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-6">
+          <div className="pointer-events-none absolute -top-1.5 right-3 z-20 origin-top -rotate-2 drop-shadow-[0_4px_10px_rgba(34,32,33,0.10)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-3">
             <svg
-              width="44"
-              height="84"
-              viewBox="0 0 44 84"
+              width="26"
+              height="52"
+              viewBox="0 0 26 52"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
               aria-hidden="true"
             >
-              <defs>
-                <linearGradient
-                  id="airesTagPaper"
-                  x1="22"
-                  y1="14"
-                  x2="22"
-                  y2="82"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop offset="0%" stopColor="#FFFFFF" />
-                  <stop offset="55%" stopColor="#FDF6F8" />
-                  <stop offset="100%" stopColor="#F4DDE3" />
-                </linearGradient>
-              </defs>
-
-              {/* Cordón fino anclado arriba */}
+              {/* Hilo fino superior */}
               <path
-                d="M22 0V19"
-                stroke="#B86E80"
-                strokeWidth="1.2"
+                d="M13 0V11.5"
+                stroke="#B88793"
+                strokeWidth="0.9"
                 strokeLinecap="round"
               />
 
-              {/* Cuerpo biselado de la etiqueta de atelier */}
+              {/* Cuerpo minimalista papel marfil */}
               <path
-                d="M11 14H33L42 24V79C42 80.6569 40.6569 82 39 82H5C3.34315 82 2 80.6569 2 79V24L11 14Z"
-                fill="url(#airesTagPaper)"
-                stroke="#D48A9B"
-                strokeWidth="1.1"
+                d="M7 9H19L24 14.5V49.5C24 50.3284 23.3284 51 22.5 51H3.5C2.67157 51 2 50.3284 2 49.5V14.5L7 9Z"
+                fill="#FAF8F6"
+                stroke="#DFC4CC"
+                strokeWidth="0.85"
               />
 
-              {/* Marco interior fino tipo costura */}
-              <path
-                d="M12.5 17.5H31.5L38.5 25.5V77.5C38.5 78.0523 38.0523 78.5 37.5 78.5H6.5C5.94772 78.5 5.5 78.0523 5.5 77.5V25.5L12.5 17.5Z"
-                stroke="#E5B8C4"
-                strokeWidth="0.7"
-                strokeDasharray="2 2"
-              />
-
-              {/* Ojalillo metálico rosado */}
+              {/* Ojalillo sutil */}
               <circle
-                cx="22"
-                cy="23"
-                r="3.2"
+                cx="13"
+                cy="14.5"
+                r="1.7"
                 fill="#FFFFFF"
-                stroke="#C27285"
-                strokeWidth="1.2"
+                stroke="#C996A3"
+                strokeWidth="0.85"
               />
 
-              {/* Estrella superior */}
-              <path
-                d="M22 31C22.25 33.4 22.8 33.95 25.2 34.2C22.8 34.45 22.25 35 22 37.4C21.75 35 21.2 34.45 18.8 34.2C21.2 33.95 21.75 33.4 22 31Z"
-                fill="#D48A9B"
-              />
-
-              {/* Texto vertical NEW */}
+              {/* Tipografía vertical NEW */}
               <text
-                x="22"
-                y="54"
+                x="13"
+                y="34"
                 textAnchor="middle"
                 fill="#222021"
-                fontSize="8.5"
+                fontSize="6.5"
                 fontWeight="500"
-                letterSpacing="3"
-                transform="rotate(90 22 54)"
+                letterSpacing="2.4"
+                transform="rotate(90 13 34)"
               >
                 NEW
               </text>
-
-              {/* Firma inferior sutil */}
-              <line
-                x1="13"
-                y1="71"
-                x2="31"
-                y2="71"
-                stroke="#D48A9B"
-                strokeWidth="0.7"
-              />
             </svg>
           </div>
         )}
