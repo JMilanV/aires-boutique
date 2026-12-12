@@ -38,20 +38,20 @@ export function ProductCard({ producto }: ProductCardProps) {
           <div className="pointer-events-none absolute -right-2 -top-2 z-20 h-32 w-32 overflow-hidden">
             <span
               aria-hidden="true"
-              className="absolute left-[22px] top-0 h-2 w-2.5 bg-[#9E5668]"
+              className="absolute left-[14px] top-0 h-2 w-2.5 bg-[#9E5668]"
               style={{ clipPath: "polygon(100% 0, 0 100%, 100% 100%)" }}
             />
             <span
               aria-hidden="true"
-              className="absolute bottom-[22px] right-0 h-2.5 w-2 bg-[#9E5668]"
+              className="absolute bottom-[14px] right-0 h-2.5 w-2 bg-[#9E5668]"
               style={{ clipPath: "polygon(0 0, 100% 0, 0 100%)" }}
             />
-            <div className="relative -right-10 top-7 w-40 rotate-45 overflow-hidden bg-gradient-to-r from-[#FDF1F4] via-[#F2CCD6] to-[#DC92A4] py-1.5 text-center shadow-[0_8px_18px_-4px_rgba(158,86,104,0.45)]">
+            <div className="absolute -right-[44px] top-[26px] w-44 rotate-45 overflow-hidden bg-gradient-to-r from-[#FDF1F4] via-[#F2CCD6] to-[#DC92A4] py-1.5 text-center shadow-[0_8px_18px_-4px_rgba(158,86,104,0.45)]">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-y-0 -left-full w-1/2 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/55 to-transparent transition-transform duration-1000 ease-out group-hover:translate-x-[320%]"
               />
-              <div className="relative flex items-center justify-center gap-1.5 border-y border-white/80 py-0.5 text-[10px] font-medium tracking-[0.34em] text-charcoal uppercase">
+              <div className="relative flex items-center justify-center gap-1.5 border-y border-white/80 py-0.5 text-[10px] font-medium tracking-[0.28em] text-charcoal uppercase">
                 <span className="text-[8px] text-rose">✦</span>
                 <span>NEW</span>
                 <span className="text-[8px] text-rose">✦</span>
