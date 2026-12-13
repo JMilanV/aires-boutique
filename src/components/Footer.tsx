@@ -40,14 +40,6 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/guia-de-tallas"
-                  className="transition hover:text-rose"
-                >
-                  Guía de tallas
-                </Link>
-              </li>
-              <li>
                 <Link href="/nosotros" className="transition hover:text-rose">
                   Sobre Aires & Envíos
                 </Link>

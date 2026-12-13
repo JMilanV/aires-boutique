@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Heart, Maximize2, Ruler, X } from "lucide-react";
+import { ArrowLeft, Heart, Maximize2, X } from "lucide-react";
 import { PRODUCTS, type Producto } from "@/data/products";
 import { formatCLP } from "@/config/boutique";
 import { InstagramDMButton } from "@/components/InstagramDMButton";
@@ -154,13 +154,6 @@ export function ProductDetailClient({ producto }: ProductDetailClientProps) {
               <span className="text-xs font-medium tracking-[0.16em] text-charcoal uppercase">
                 Talla seleccionada: {selectedSize}
               </span>
-              <Link
-                href="/guia-de-tallas"
-                className="inline-flex items-center gap-1.5 text-xs text-warmgray underline decoration-rose/50 underline-offset-4 hover:text-charcoal"
-              >
-                <Ruler className="h-3.5 w-3.5 text-rose" />
-                <span>Guía de tallas</span>
-              </Link>
             </div>
 
             <div className="flex flex-wrap gap-2.5">

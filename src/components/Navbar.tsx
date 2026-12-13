@@ -11,11 +11,10 @@ import { useWishlist } from "@/components/WishlistContext";
 const LEFT_LINKS = [
   { href: "/", label: "Inicio" },
   { href: "/catalogo", label: "Catálogo" },
-  { href: "/guia-de-tallas", label: "Guía de Tallas" },
+  { href: "/closet", label: "Clóset" },
 ];
 
 const RIGHT_LINKS = [
-  { href: "/closet", label: "Clóset" },
   { href: "/probador-ia", label: "Probador", isAtelier: true },
   { href: "/nosotros", label: "Nosotros" },
 ];
@@ -25,7 +24,6 @@ const ALL_LINKS = [
   { href: "/catalogo", label: "Catálogo" },
   { href: "/closet", label: "Clóset Pre-Loved" },
   { href: "/probador-ia", label: "Probador", isAtelier: true },
-  { href: "/guia-de-tallas", label: "Guía de Tallas" },
   { href: "/nosotros", label: "Nosotros" },
 ];
 
