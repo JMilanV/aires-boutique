@@ -48,11 +48,11 @@ export function ProductDetailClient({ producto }: ProductDetailClientProps) {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 pb-24 sm:px-6 md:pb-12 lg:px-8 lg:py-12">
       <Link
-        href="/catalogo"
+        href={producto.esCloset ? "/closet" : "/catalogo"}
         className="inline-flex items-center gap-2 text-xs tracking-[0.16em] text-warmgray uppercase transition hover:text-rose"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
-        <span>Volver al catálogo</span>
+        <span>{producto.esCloset ? "Volver al Clóset Aires" : "Volver al catálogo"}</span>
       </Link>
 
       <div className="mt-6 grid gap-10 lg:grid-cols-2 lg:gap-14">
@@ -103,9 +103,16 @@ export function ProductDetailClient({ producto }: ProductDetailClientProps) {
         <div className="flex flex-col justify-center space-y-6">
           <div>
             <div className="flex items-center justify-between gap-4">
-              <p className="text-[11px] tracking-[0.22em] text-warmgray uppercase">
-                {producto.categoria}
-              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="text-[11px] tracking-[0.22em] text-warmgray uppercase">
+                  {producto.esCloset ? "Clóset Aires · Pre-Loved" : producto.categoria}
+                </p>
+                {producto.estadoPrenda && (
+                  <span className="rounded-full border border-rose/40 bg-blush/50 px-2.5 py-0.5 text-[10px] font-medium tracking-wider text-charcoal uppercase">
+                    {producto.estadoPrenda}
+                  </span>
+                )}
+              </div>
               <button
                 type="button"
                 onClick={handleToggleWishlist}
@@ -125,9 +132,16 @@ export function ProductDetailClient({ producto }: ProductDetailClientProps) {
             <h1 className="mt-2 font-sans text-3xl font-light tracking-[0.04em] text-charcoal sm:text-4xl">
               {producto.nombre}
             </h1>
-            <p className="mt-3 text-xl font-normal tracking-wide text-charcoal">
-              {formatCLP(producto.precioCLP)}
-            </p>
+            <div className="mt-3 flex items-baseline gap-3">
+              <p className="text-xl font-normal tracking-wide text-charcoal">
+                {formatCLP(producto.precioCLP)}
+              </p>
+              {producto.precioAnteriorCLP && (
+                <p className="text-sm font-light text-warmgray/80 line-through">
+                  {formatCLP(producto.precioAnteriorCLP)}
+                </p>
+              )}
+            </div>
           </div>
 
           <p className="text-sm leading-relaxed text-warmgray sm:text-base">

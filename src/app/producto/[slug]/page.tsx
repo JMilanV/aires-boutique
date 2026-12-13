@@ -1,10 +1,10 @@
 import React from "react";
 import { notFound } from "next/navigation";
-import { getProductBySlug, PRODUCTS } from "@/data/products";
+import { ALL_PRODUCTS, getProductBySlug } from "@/data/products";
 import { ProductDetailClient } from "@/components/ProductDetailClient";
 
 export function generateStaticParams() {
-  return PRODUCTS.map((p) => ({ slug: p.slug }));
+  return ALL_PRODUCTS.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({

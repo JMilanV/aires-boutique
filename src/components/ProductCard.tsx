@@ -131,6 +131,11 @@ export function ProductCard({ producto }: ProductCardProps) {
               />
             </button>
 
+            {producto.esCloset && (
+              <span className="border border-rose/40 bg-blush/90 px-2.5 py-1 text-[9px] font-medium tracking-[0.18em] text-charcoal uppercase backdrop-blur-xs">
+                Pre-Loved
+              </span>
+            )}
             {producto.etiqueta && (
               <span className="border border-blush/60 bg-white/95 px-3 py-1 text-[9px] font-medium tracking-[0.2em] text-charcoal uppercase backdrop-blur-xs">
                 {producto.etiqueta}
@@ -154,7 +159,11 @@ export function ProductCard({ producto }: ProductCardProps) {
 
       <div className="mt-3 sm:mt-4 flex flex-col gap-1 sm:gap-1.5">
         <div className="flex items-center justify-between gap-2 text-[9px] sm:text-[10px] font-light tracking-[0.18em] sm:tracking-[0.22em] text-warmgray uppercase">
-          <span className="truncate">{producto.categoria}</span>
+          <span className="truncate">
+            {producto.esCloset && producto.estadoPrenda
+              ? producto.estadoPrenda
+              : producto.categoria}
+          </span>
           <span className="hidden sm:inline shrink-0">{producto.tallasDisponibles.join(" · ")}</span>
         </div>
         <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3 border-b border-blush/40 pb-2 sm:pb-2.5">
@@ -164,9 +173,16 @@ export function ProductCard({ producto }: ProductCardProps) {
           >
             {producto.nombre}
           </Link>
-          <span className="shrink-0 text-xs sm:text-sm font-normal tracking-wider text-charcoal">
-            {formatCLP(producto.precioCLP)}
-          </span>
+          <div className="flex shrink-0 items-baseline gap-2">
+            {producto.precioAnteriorCLP && (
+              <span className="text-[11px] font-light text-warmgray/75 line-through">
+                {formatCLP(producto.precioAnteriorCLP)}
+              </span>
+            )}
+            <span className="text-xs sm:text-sm font-normal tracking-wider text-charcoal">
+              {formatCLP(producto.precioCLP)}
+            </span>
+          </div>
         </div>
       </div>
     </article>

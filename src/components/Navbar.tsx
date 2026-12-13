@@ -15,6 +15,7 @@ const LEFT_LINKS = [
 ];
 
 const RIGHT_LINKS = [
+  { href: "/closet", label: "Clóset" },
   { href: "/probador-ia", label: "Probador", isAtelier: true },
   { href: "/nosotros", label: "Nosotros" },
 ];
@@ -22,6 +23,7 @@ const RIGHT_LINKS = [
 const ALL_LINKS = [
   { href: "/", label: "Inicio" },
   { href: "/catalogo", label: "Catálogo" },
+  { href: "/closet", label: "Clóset Pre-Loved" },
   { href: "/probador-ia", label: "Probador", isAtelier: true },
   { href: "/guia-de-tallas", label: "Guía de Tallas" },
   { href: "/nosotros", label: "Nosotros" },

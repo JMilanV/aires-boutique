@@ -30,6 +30,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/closet" className="transition hover:text-rose">
+                  Clóset Aires (Pre-Loved)
+                </Link>
+              </li>
+              <li>
                 <Link href="/probador-ia" className="transition hover:text-rose">
                   Probador Virtual IA
                 </Link>

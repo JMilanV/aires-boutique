@@ -1,7 +1,12 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowUpRight, CreditCard, MapPin, Truck } from "lucide-react";
-import { CATEGORIAS, type CategoriaProducto, PRODUCTS } from "@/data/products";
+import {
+  CATEGORIAS,
+  CLOSET_PRODUCTS,
+  type CategoriaProducto,
+  PRODUCTS,
+} from "@/data/products";
 import { ProductCard } from "@/components/ProductCard";
 import { LookbookCarousel } from "@/components/LookbookCarousel";
 import { WomanSilhouetteIcon } from "@/components/WomanSilhouetteIcon";
@@ -222,6 +227,34 @@ export default function HomePage() {
                 </Link>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Clóset Aires — Moda Circular & Precios Accesibles */}
+      <section className="border-t border-blush/60 bg-ivory/45 py-12 sm:py-16 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-4 border-b border-blush/60 pb-5 sm:flex-row sm:items-end sm:pb-6">
+            <div>
+              <p className="text-[11px] tracking-[0.28em] text-rose uppercase">
+                Segunda Vida · Precios Accesibles
+              </p>
+              <h2 className="mt-2 font-sans text-2xl font-light tracking-[0.14em] text-charcoal uppercase sm:text-4xl">
+                Clóset Aires
+              </h2>
+            </div>
+            <Link
+              href="/closet"
+              className="text-xs font-medium tracking-[0.2em] text-charcoal uppercase transition hover:text-rose"
+            >
+              Explorar el Clóset →
+            </Link>
+          </div>
+
+          <div className="mt-8 grid grid-cols-2 gap-x-3.5 gap-y-8 sm:mt-10 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4">
+            {CLOSET_PRODUCTS.map((producto) => (
+              <ProductCard key={producto.slug} producto={producto} />
+            ))}
           </div>
         </div>
       </section>

@@ -29,6 +29,7 @@ export interface Producto {
   nombre: string;
   categoria: CategoriaProducto;
   precioCLP: number | null;
+  precioAnteriorCLP?: number;
   tallasDisponibles: string[];
   descripcionBreve: string;
   imagenes: string[];
@@ -36,6 +37,8 @@ export interface Producto {
   aptoParaProbadorIA: boolean;
   etiqueta?: string;
   isNew?: boolean;
+  esCloset?: boolean;
+  estadoPrenda?: string;
 }
 
 /**
@@ -555,8 +558,85 @@ export const PRODUCTS: Producto[] = [
   },
 ];
 
+/**
+ * Clóset Aires — Selección Pre-Loved (ropa usada en excelente estado a precios accesibles).
+ * Reemplaza o agrega piezas fácilmente manteniendo el mismo formato de Producto.
+ */
+export const CLOSET_PRODUCTS: Producto[] = [
+  {
+    slug: "closet-blazer-lino-beige",
+    nombre: "Blazer Lino Sastre Beige",
+    categoria: "Vestidos",
+    precioCLP: 16990,
+    precioAnteriorCLP: 38990,
+    tallasDisponibles: ["M"],
+    descripcionBreve:
+      "Blazer sastre liviano en mezcla de lino beige con caída relajada y botones nacarados. Pieza única pre-loved en estado impecable.",
+    imagenes: ["/productos/closet-blazer-lino-beige.jpg"],
+    medidasPorTalla: {
+      M: { bustoCm: [90, 96], cinturaCm: [72, 78], largoCm: 70 },
+    },
+    aptoParaProbadorIA: true,
+    esCloset: true,
+    estadoPrenda: "Impecable · 9.5/10",
+  },
+  {
+    slug: "closet-cardigan-rosa-tejido",
+    nombre: "Cárdigan Tejido Rosa Empolvado",
+    categoria: "Ropa Deportiva",
+    precioCLP: 12990,
+    precioAnteriorCLP: 27990,
+    tallasDisponibles: ["S"],
+    descripcionBreve:
+      "Cárdigan suave en punto fino rosado con botones perlados. Ideal para media estación, higienizado y sin detalles.",
+    imagenes: ["/productos/closet-cardigan-rosa-tejido.jpg"],
+    medidasPorTalla: {
+      S: { bustoCm: [84, 90], cinturaCm: [66, 72], largoCm: 52 },
+    },
+    aptoParaProbadorIA: true,
+    esCloset: true,
+    estadoPrenda: "Como nuevo · 10/10",
+  },
+  {
+    slug: "closet-vestido-satin-negro",
+    nombre: "Vestido Slip Satín Negro",
+    categoria: "Vestidos",
+    precioCLP: 15990,
+    precioAnteriorCLP: 34990,
+    tallasDisponibles: ["S"],
+    descripcionBreve:
+      "Vestido lencero midi en satín negro de tirantes finos y corte al bies. Usado en una sola ocasión, listo para estrenar.",
+    imagenes: ["/productos/closet-vestido-satin-negro.jpg"],
+    medidasPorTalla: {
+      S: { bustoCm: [82, 88], cinturaCm: [64, 70], caderaCm: [90, 96], largoCm: 118 },
+    },
+    aptoParaProbadorIA: true,
+    esCloset: true,
+    estadoPrenda: "1 solo uso · 10/10",
+  },
+  {
+    slug: "closet-chaqueta-denim-clasica",
+    nombre: "Chaqueta Denim Clásica Lavado Claro",
+    categoria: "Accesorios",
+    precioCLP: 14990,
+    precioAnteriorCLP: 32990,
+    tallasDisponibles: ["M"],
+    descripcionBreve:
+      "Chaqueta de mezclilla clásica en lavado azul claro con calce atemporal. Prenda circular revisada y en excelente estado.",
+    imagenes: ["/productos/closet-chaqueta-denim-clasica.jpg"],
+    medidasPorTalla: {
+      M: { bustoCm: [90, 96], cinturaCm: [74, 80], largoCm: 56 },
+    },
+    aptoParaProbadorIA: true,
+    esCloset: true,
+    estadoPrenda: "Excelente · 9/10",
+  },
+];
+
+export const ALL_PRODUCTS: Producto[] = [...PRODUCTS, ...CLOSET_PRODUCTS];
+
 export function getProductBySlug(slug: string): Producto | undefined {
-  return PRODUCTS.find((p) => p.slug === slug);
+  return ALL_PRODUCTS.find((p) => p.slug === slug);
 }
 
 export function getProductsByCategory(categoria: CategoriaProducto | "Todos"): Producto[] {
@@ -565,5 +645,5 @@ export function getProductsByCategory(categoria: CategoriaProducto | "Todos"): P
 }
 
 export function getTryOnProducts(): Producto[] {
-  return PRODUCTS.filter((p) => p.aptoParaProbadorIA);
+  return ALL_PRODUCTS.filter((p) => p.aptoParaProbadorIA);
 }
